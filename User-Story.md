@@ -1,15 +1,21 @@
-1. As a buyer, I want to search a house to buy or rent based on several filters. 
+* As a user, I want to be able to have an account on this website.
+* As a user, I want to be able to log in to the website.
+---------------------------------------------------------------------------------------------
+* As a buyer, I want to search a house to buy or rent based on several filters. 
     * Filters:
         * House Type
         * House Location
         * House Price
         * Criminal Rate
         * Education Resources
+* As a buyer, I want to compare two houses so that I can tell which one is better.
+* As a buyer, I want to like and save house resources.
+* As a buyer, I want to be able to contact with house sellers.
+---------------------------------------------------------------------------------------------
+* As a seller, I want to post/edit my housing resources details on the website.
+* As a seller, I want to offer free housing resources to people who wanted.
 
-2. As a buyer, I want to compare two houses so that I can tell which one is better.
-3. As a buyer, I want to like and save house resources.
-4. As a seller, I want to post/edit my housing resources details on the website.
-5. As a seller, I want to offer free housing resources to people who wanted.
+
 
 
 
