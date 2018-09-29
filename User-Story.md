@@ -1,5 +1,5 @@
 	1. User Story
-		a. Filter
+		a. Filter System
 			i. Search option: 
 				1) Primary:
 					a) House type (bed, bath,  area)
@@ -12,14 +12,13 @@
 					a) Gas-station (google API)
 					b) Restaurant (google  API )
 					c) Gym (google API)
-		b. Compare
+		b. Comparing System
 			i. Compare  only two sources
 			ii. All info in Filter
 		c. Account System
 			i.  Roles
 				1) Sellers
-					a) Contact Info
-					b) House Info
+					a) Contact Info (Required)
+					b) House Info (Requird)
 				2) Buyers
-					a) Contact Info
-Browsing history 
+					a) Contact Info (Required)
