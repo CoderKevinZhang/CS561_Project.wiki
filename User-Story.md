@@ -7,6 +7,7 @@
         * Education Resources
 
 2. As a user, I want to compare two houses so that I can tell which one is better.
+3. As a user, I want to offer free housing resources to people who wanted.
 
 
 
