@@ -1,10 +1,11 @@
-	1. As a user, I want to search a house to buy or rent based on several filters 
+	1. As a user, I want to search a house to buy or rent based on several filters. 
             * Filters:
                 * House Type
                 * House Location
+                * House Price
                 * Criminal Rate
                 * Education Resources
-               
+        2. As a user, I want to compare two houses so that I can tell which one is better.
 
 
 
