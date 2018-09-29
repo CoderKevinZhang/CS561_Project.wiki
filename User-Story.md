@@ -11,6 +11,7 @@
 * As a buyer, I want to compare two houses so that I can tell which one is better.
 * As a buyer, I want to like and save house resources.
 * As a buyer, I want to be able to contact with house sellers.
+* As a buyer, I want to see all house sources on the map.
 ---------------------------------------------------------------------------------------------
 * As a seller, I want to post/edit my housing resources details on the website.
 * As a seller, I want to offer free housing resources to people who wanted.
