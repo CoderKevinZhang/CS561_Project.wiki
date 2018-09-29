@@ -1,4 +1,37 @@
-	1. User Story
+	1. As a user, I want to search a house to buy or rent based on several filters 
+            * Filters:
+                * House Type
+                * House Location
+                * Criminal Rate
+                * Education Resources
+               
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 		a. Filter System
 			i. Search option: 
 				1) Primary:
@@ -22,3 +55,8 @@
 					b) House Info (Requird)
 				2) Buyers
 					a) Contact Info (Required)
+
+
+
+
+
