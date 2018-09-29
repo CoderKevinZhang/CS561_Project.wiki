@@ -2,12 +2,6 @@
 * As a user, I want to be able to log in to the website.
 ---------------------------------------------------------------------------------------------
 * As a buyer, I want to search a house to buy or rent based on several filters. 
-    * Filters:
-        * House Type
-        * House Location
-        * House Price
-        * Criminal Rate
-        * Education Resources
 * As a buyer, I want to compare two houses so that I can tell which one is better.
 * As a buyer, I want to like and save house resources.
 * As a buyer, I want to be able to contact with house sellers.
