@@ -11,4 +11,4 @@
   * Discuss how to design "login page".
 
 10/05/2018
-  * Design "login page".
+  * Design and code "login page".
