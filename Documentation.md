@@ -47,14 +47,17 @@ To call services in this file with AJAX, you need to specify **url to this file*
 ## `signUp.js` contains all event controls related to sign up page. 
 ### Specifications: 
 1. **Get the value from SignUp form**
-    * userName 
-    * passWord
-    * repassWord
+    * userName (required)
+    * passWord (required)
+    * repassWord (required)
+    * email (optional)
+    * phone (optional)
 2. **Check Validate of input**
     * Check if all field in the form is filled. If not, should have a notice shown to user 
     * Check if the passWord marched with repassWord 
     * Check if the userName is duplicated 
 3. **Ajax POST() and GET()**
     * Get the userName information from Server.
+      * get Status from server about whether userName isDuplicate or not
     * Post all the information in 1. to Server
-
+      * get status back from server about if the Post succeeded or not 
