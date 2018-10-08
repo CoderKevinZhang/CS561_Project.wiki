@@ -46,3 +46,4 @@ To call services in this file with AJAX, you need to specify **url to this file*
 # Guideline for using Front End Javascript
 ## `signUp.js` contains all event controls related to sign up page. 
 ### Specifications: 
+1. ** 
