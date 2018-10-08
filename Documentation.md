@@ -1,0 +1,45 @@
+# Guideline for using backend APIs
+
+## `userActionHandler.php` contains all services related to users' actions. 
+To call services in this file with AJAX, you need to specify **url to this file** and **userService's name**. Here is a sample AJAX call: 
+
+```javascript
+        /*Sample to call isDuplicate in userActionHandler.php*/
+        $.ajax({
+                type: "POST",
+                url: "../php/userActionHandler.php" ,
+                data: {'userService': 'isDuplicate' , 'servicePara': 'username'},
+                success: function (serverResponse) {
+                    /* serverResponse contains info sent from server 
+                         Handle server response with proper functions*/
+                },
+                error : function(ajaxError) {
+                   /*If the communication failed, explore ajaxError*/  
+                }
+            });
+```
+### Specifications:
+1. **Calling Service**
+    * `isDuplicate`
+        * _function_ : find out if the given userName existed in the database.
+        * _post data_ : `{'userService' : 'isDuplicate ', 'servicePara': 'userName'}`
+        * _server response_ : `{'status' : status_code, 'msg': server message} #json format#` 
+
+    * `signUp`
+        * _function_: store the user's registration info into the database.
+        * _post data_ : `{'userService' : 'signUp',
+                          'servicePara': {'userName':'user name', 'userPass':'user passwork',
+                                          'userRole':'user role', 'userPhone': 'user phone', 
+                                          'userEmail': 'user email' }`
+        * _server response_ : `{'status' : status_code, 'msg': server message} #json format#` 
+2.  **Server Response**
+     * Service Success
+        * `{'status' : 200, 'msg': database response}` 
+     * Service Failed   
+       * `{'status' : 400, 'msg': 'No Service Selected'}`
+       * `{'status' : 404, 'msg': 'Service Not Found'}`
+       * `{'status' : 406, 'msg': 'Databae Connection Failed'}`
+     
+
+## `houseActionHandler.php` contains all services related to houses' actions.
+
