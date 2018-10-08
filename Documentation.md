@@ -53,7 +53,8 @@ To call services in this file with AJAX, you need to specify **url to this file*
     * email (optional)
     * phone (optional)
 2. **Check Validate of input**
-    * Check if all field in the form is filled. If not, should have a notice shown to user 
+    * Check if all field in the form is filled. 
+      * If not, should prompt a notice to user 
     * Check if the passWord marched with repassWord 
     * Check if the userName is duplicated 
 3. **Ajax POST() and GET()**
