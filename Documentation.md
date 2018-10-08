@@ -46,4 +46,11 @@ To call services in this file with AJAX, you need to specify **url to this file*
 # Guideline for using Front End Javascript
 ## `signUp.js` contains all event controls related to sign up page. 
 ### Specifications: 
-1. ** 
+1. ** Get the value from SignUp form **
+    * userName 
+    * passWord
+    * repassWord
+2. ** Check Validate of input **
+    * Check if all field in the form is filled. If not, should have a notice shown to user 
+    * Check if the passWord marched with repassWord 
+3. ** Ajax POST() and GET()
