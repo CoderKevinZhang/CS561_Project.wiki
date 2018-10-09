@@ -12,3 +12,6 @@
 
 10/05/2018
   * Design and code "login page".
+
+10/08/2018
+  * Discuss the requirements of the software.
