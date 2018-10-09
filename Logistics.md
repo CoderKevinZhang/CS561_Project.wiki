@@ -3,4 +3,4 @@
 
 To Do:
 * Define process requirements
-* Maybe revise the user story and use cases according to the PPT page30
+* Maybe revise the user story and use cases (requirements) according to the PPT page30
