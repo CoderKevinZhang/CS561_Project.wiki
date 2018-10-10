@@ -62,3 +62,14 @@ To call services in this file with AJAX, you need to specify **url to this file*
       * get Status from server about whether userName isDuplicate or not
     * Post all the information in 1. to Server
       * get status back from server about if the Post succeeded or not 
+# Guideline for using database sql query 
+## `signUp.sql` add a new user to table `User_info` and return the result of sign up.
+## Specifications:
+INSERT INTO User_info (User_name, Password, User_role, Email, Phone) 
+VALUES (`username`, AES_ENCRYPT(`password`, UNHEX(SHA2(`My secret key`,512))), `role`, `email`, `phone`);
+
+SELECT CASE ( SELECT COUNT(`User_name`) FROM `User_info` WHERE `User_name` = "A") 
+	WHEN 0 THEN CONCAT ('{"Code":'   ,  -1 , ','  '"msg":', '"Sign up Failed!"}')
+    ELSE CONCAT ('{"Code":'   ,  0 , ','  '"msg":', '"Sign up succeed!"}') 
+    END;
+ 
