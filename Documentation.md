@@ -87,12 +87,12 @@ To use these queries you need to specify **[user name]**(requirement), **[passwo
             END;
 ```
 ### Specifications:
-1. ** `isDuplicate`**
+1. ** isDuplicate**
         * _function_ : find out if the given userName existed in the database.
         * _input parameter_: [user name]
         * _return value_ : `{'status' : status_code, 'msg': server message} #json format#` 
 
-2. ** `signUp`**
+2. ** signUp**
         * _function_: store the user's registration info into the database and return status of registration.
         * _input parameter_ : [user name](requirement), [password](requirement),[user role](requirement),[email],[phone]
         * _return value_ : `{'status' : status_code, 'msg': server message} #json format#`
