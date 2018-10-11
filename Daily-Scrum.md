@@ -15,3 +15,6 @@
 
 10/08/2018
   * Discuss the requirements of the software.
+
+10/09/2018
+  * Requirements refine.
