@@ -23,7 +23,7 @@ To call services in this file with AJAX, you need to specify **url to this file*
     * `isDuplicate`
         * _function_ : find out if the given userName existed in the database.
         * _post data_ : `{'userService' : 'isDuplicate ', 'servicePara': 'userName'}`
-        * _server response_ : `{'status' : status_code, 'msg': server message} #json format#` 
+        * _server response_ : `{'status' : status_code, 'msg': TRUE/FALSE}  
 
     * `signUp`
         * _function_: store the user's registration info into the database.
@@ -31,14 +31,16 @@ To call services in this file with AJAX, you need to specify **url to this file*
                           'servicePara': {'userName':'user name', 'userPass':'user passwork',
                                           'userRole':'user role', 'userPhone': 'user phone', 
                                           'userEmail': 'user email' }`
-        * _server response_ : `{'status' : status_code, 'msg': server message} #json format#` 
+        * _server response_ : `{'status' : status_code, 'msg': SUCCESS} when signUp success` 
 2.  **Server Response**
      * Service Success
         * `{'status' : 200, 'msg': database response}` 
      * Service Failed   
        * `{'status' : 400, 'msg': 'No Service Selected'}`
        * `{'status' : 404, 'msg': 'Service Not Found'}`
-       * `{'status' : 406, 'msg': 'Databae Connection Failed'}`
+       * `{'status' : 406, 'msg': 'No enough data'}`
+       * `{'status' : 600, 'msg': 'Databae Connection Failed'}`
+       * `{'status' : 601, 'msg': 'Unknown error in database'}`
      
 
 ## `houseActionHandler.php` contains all services related to houses' actions.
