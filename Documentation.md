@@ -23,7 +23,7 @@ To call services in this file with AJAX, you need to specify **url to this file*
     * `isDuplicate`
         * _function_ : find out if the given userName existed in the database.
         * _post data_ : `{'userService' : 'isDuplicate ', 'servicePara': 'userName'}`
-        * _server response_ : `{'status' : status_code, 'msg': TRUE/FALSE}  
+        * _server response_ : `{'status' : status_code, 'msg': TRUE/FALSE} ` 
 
     * `signUp`
         * _function_: store the user's registration info into the database.
