@@ -48,12 +48,12 @@ To call services in this file with AJAX, you need to specify **url to this file*
 # Guideline for using Front End Javascript
 ## `signUp.js` contains all event controls related to sign up page. 
 ### Specifications: 
-1. **Get the value from SignUp form**
-    * userName (required)
+1. **Syntax of each filed in SignUp form**
+    * userName (required): shouldn't be duplicate with any userName in Database
     * passWord (required)
-    * repassWord (required)
-    * email (optional)
-    * phone (optional)
+    * repassWord (required): passWord should be the same with repassWord.
+    * email (optional): xx@xxx.com
+    * phone (optional): xxx-xxx-xxxx
 2. **Check Validate of input**
     * Check if all field in the form is filled. 
       * If not, should prompt a notice to user 
@@ -110,4 +110,3 @@ To use these queries you need to specify **[user name]**(requirement), **[passwo
 3. **logIn**
     * _function_ : check the user's username and password in the database table 'User_info' and return status of log in.
     * _input parameter_: [user name], [password].
-
