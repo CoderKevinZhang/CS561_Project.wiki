@@ -83,10 +83,20 @@ To use these queries you need to specify **[user name]**(requirement), **[passwo
            VALUES ([user name], 
                     AES_ENCRYPT([password], UNHEX(SHA2(`My secret key`,512))), [user role], [email], [phone]);
 
-     SELECT CASE ( SELECT COUNT(`User_name`) FROM `User_info` WHERE `User_name` = [=>user name]) 
+     SELECT CASE ( SELECT COUNT(`User_name`) FROM `User_info` WHERE `User_name` = [user name]) 
 	    WHEN 0 THEN CONCAT ('{"status":'   ,  -1 , ','  '"msg":', '"Sign up Failed!"}')
                    ELSE CONCAT ('{"status":'   ,  0 , ','  '"msg":', '"Sign up succeed!"}') 
             END;
+```
+## `logIn.sql` check user's username and password in table `User_info` and return the result of log in. 
+To use these queries you need to specify **[user name]**(requirement), **[password]**(requirement)
+
+```MySQL
+     -- logIn
+     SELECT CASE ((SELECT AES_DECRYPT (`Password`,UNHEX(SHA2('My secret passphrase',512))) FROM `User_info` WHERE `User_name` = [user name])= [password])
+	WHEN 1 THEN CONCAT ('{"Code":'   ,  0 , ','  '"msg":', '"log in succeed"}')
+    ELSE CONCAT ('{"Code":'   ,  -1 , ','  '"msg":', '"log in Failed!"}') 
+    END;
 ```
 ### Specifications: 
 1. **isDuplicate**
@@ -96,4 +106,8 @@ To use these queries you need to specify **[user name]**(requirement), **[passwo
 2. **signUp**
     * _function_ : store the user's registration info into the database and return status of registration.
     * _input parameter_: [user name], [password], [user role], [email], [phone].
+    * _return value_ : `{'status' : status_code, 'msg': server message} `
+3. **logIn**
+    * _function_ : check the user's username and password in the database table 'User_info' and return status of log in.
+    * _input parameter_: [user name], [password].
     * _return value_ : `{'status' : status_code, 'msg': server message} `
