@@ -102,12 +102,12 @@ To use these queries you need to specify **[user name]**(requirement), **[passwo
 1. **isDuplicate**
     * _function_ : find out if the given userName existed in the database.
     * _input parameter_: [user name]
-    * _return value_ : `{'status' : status_code, 'msg': server message} ` 
+
 2. **signUp**
     * _function_ : store the user's registration info into the database and return status of registration.
     * _input parameter_: [user name], [password], [user role], [email], [phone].
-    * _return value_ : `{'status' : status_code, 'msg': server message} `
+
 3. **logIn**
     * _function_ : check the user's username and password in the database table 'User_info' and return status of log in.
     * _input parameter_: [user name], [password].
-    * _return value_ : `{'status' : status_code, 'msg': server message} `
+
