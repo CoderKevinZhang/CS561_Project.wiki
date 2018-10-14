@@ -13,7 +13,7 @@
    2. Create search button and input box.
         
 * As a buyer, I want to compare two houses so that I can tell which one is better.
-* As a buyer, I want to like and save house resources.  
+* As a buyer, I want to save house resources.  
 * Task: 
    1. Create a star button in each house page.
    2. Create a compare button in "my favorite" page.
