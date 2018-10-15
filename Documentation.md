@@ -93,10 +93,9 @@ To use these queries you need to specify **[user name]**(requirement), **[passwo
 
 ```MySQL
      -- logIn
-     SELECT CASE ((SELECT AES_DECRYPT (`Password`,UNHEX(SHA2('My secret passphrase',512))) FROM `User_info` WHERE `User_name` = [user name])= [password])
-	WHEN 1 THEN CONCAT ('{"Code":'   ,  0 , ','  '"msg":', '"log in succeed"}')
-    ELSE CONCAT ('{"Code":'   ,  -1 , ','  '"msg":', '"log in Failed!"}') 
-    END;
+    SELECT COUNT(`User_name`) AS dbResult 
+FROM `User_info` 
+WHERE `User_name` = [user name] AND AES_DECRYPT (`Password`,UNHEX(SHA2('My secret passphrase',512))) = [password] ;
 ```
 ### Specifications: 
 1. **isDuplicate**
