@@ -32,6 +32,13 @@ To call services in this file with AJAX, you need to specify **url to this file*
                                           'userRole':'user role', 'userPhone': 'user phone', 
                                           'userEmail': 'user email'}`
         * _server response_ : `{'status' : status_code, 'msg': SUCCESS} when signUp success` 
+
+    * `logIn`
+        * _function_: check if the userName and userPassword users input are correct by comparing with records from database.
+        * _post data_ : `{'userService' : 'logIn',
+                          'userName':'user name', 'userPassword':'user password'}`
+        * _server response_ : `{'status' : status_code, 'msg': true} when logIn success
+                            or {'status' : status_code, 'msg': false} when logIn fail` 
 2.  **Server Response**
      * Service Success
         * `{'status' : 200, 'msg': database response}` 
