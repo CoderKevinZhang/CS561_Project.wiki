@@ -104,6 +104,17 @@ To use these queries you need to specify **[user name]**(requirement), **[passwo
     FROM `User_info` 
     WHERE `User_name` = [user name] AND AES_DECRYPT (`Password`,UNHEX(SHA2('My secret passphrase',512))) = [password] ;
 ```
+
+## `upLoad.sql` check user's username and password in table `User_info` and return the result of log in. 
+To use these queries you need to specify **[user name]**(requirement), **[Zipcode]**(requirement),**[Address]**(requirement),**[City]**(requirement),**[State]**(requirement),**[Price]**(requirement),**[Beds]**(requirement),**[Baths]**(requirement),**[Built]**(requirement)
+```MySQL
+     -- upLoad
+    INSERT INTO `Houses2` (`User_id`, `Zipcode`, `Address`, `City`, `State`,`Price`,`Beds`, `Baths`, `Built`) 
+    VALUES(
+	(SELECT `User_id` FROM `User_info` WHERE `User_name` = [user name]),[Zipcode],
+	[Address],[City], [State], [Price], [Beds],[Baths],[Built],[Address])
+
+```
 ### Specifications: 
 1. **isDuplicate**
     * _function_ : find out if the given userName existed in the database.
@@ -115,4 +126,7 @@ To use these queries you need to specify **[user name]**(requirement), **[passwo
 
 3. **logIn**
     * _function_ : check the user's username and password in the database table 'User_info' and return status of log in.
+    * _input parameter_: [user name], [password].
+4. **upLoad**
+    * _function_ : upload a seller check the user's username and password in the database table 'User_info' and return status of log in.
     * _input parameter_: [user name], [password].
