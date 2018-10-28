@@ -106,13 +106,13 @@ To use these queries you need to specify **[user name]**(requirement), **[passwo
 ```
 
 ## `upLoad.sql` check user's username and password in table `User_info` and return the result of log in. 
-To use these queries you need to specify **[user name]**(requirement), **[Zipcode]**(requirement),**[Address]**(requirement),**[City]**(requirement),**[State]**(requirement),**[Price]**(requirement),**[Beds]**(requirement),**[Baths]**(requirement),**[Built]**(requirement),**[description]**(requirement),**[Image_url]**(requirement)
+To use these queries you need to specify **[user name]**(requirement), **[Zipcode]**(requirement),**[Address]**(requirement),**[City]**(requirement),**[State]**(requirement),**[Price]**(requirement),**[Beds]**(requirement),**[Baths]**(requirement),**[Built]**(requirement),**[living_space]**(requirement),**[Lot_space]**(requirement),**[description]**(requirement),**[Image_url]**(requirement)
 ```MySQL
      -- upLoad house info
-    INSERT INTO `Houses2` (`User_id`, `Zipcode`, `Address`, `City`, `State`,`Price`,`Beds`, `Baths`, `Built`) 
+    INSERT INTO `Houses2` (`User_id`, `Zipcode`, `Address`, `City`, `State`,`Price`,`Beds`, `Baths`, `Built`,`description`,`Space`,`Lot_space`) 
     VALUES(
 	(SELECT `User_id` FROM `User_info` WHERE `User_name` = [user name]),[Zipcode],
-	[Address],[City], [State], [Price], [Beds],[Baths],[Built],[description])
+	[Address],[City], [State], [Price], [Beds],[Baths],[Built],[description],[living_space],[Lot_space])
      -- upLoad image
     INSERT INTO `Houses_image` (`House_id`, `Url`) 
     VALUES(
@@ -133,5 +133,5 @@ To use these queries you need to specify **[user name]**(requirement), **[Zipcod
     * _function_ : check the user's username and password in the database table 'User_info' and return status of log in.
     * _input parameter_: [user name], [password].
 4. **upLoad**
-    * _function_ : upload a seller check the user's username and password in the database table 'User_info' and return status of log in.
+    * _function_ : upload a seller Houses info and image url in the database tables 'Houses', 'Houses_image' and return status of log in.
     * _input parameter_: [user name], [password].
