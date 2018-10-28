@@ -106,13 +106,13 @@ To use these queries you need to specify **[user name]**(requirement), **[passwo
 ```
 
 ## `upLoad.sql` check user's username and password in table `User_info` and return the result of log in. 
-To use these queries you need to specify **[user name]**(requirement), **[Zipcode]**(requirement),**[Address]**(requirement),**[City]**(requirement),**[State]**(requirement),**[Price]**(requirement),**[Beds]**(requirement),**[Baths]**(requirement),**[Built]**(requirement),**[Image_url]**(requirement)
+To use these queries you need to specify **[user name]**(requirement), **[Zipcode]**(requirement),**[Address]**(requirement),**[City]**(requirement),**[State]**(requirement),**[Price]**(requirement),**[Beds]**(requirement),**[Baths]**(requirement),**[Built]**(requirement),**[description]**(requirement),**[Image_url]**(requirement)
 ```MySQL
      -- upLoad house info
     INSERT INTO `Houses2` (`User_id`, `Zipcode`, `Address`, `City`, `State`,`Price`,`Beds`, `Baths`, `Built`) 
     VALUES(
 	(SELECT `User_id` FROM `User_info` WHERE `User_name` = [user name]),[Zipcode],
-	[Address],[City], [State], [Price], [Beds],[Baths],[Built],[Address])
+	[Address],[City], [State], [Price], [Beds],[Baths],[Built],[description])
      -- upLoad image
     INSERT INTO `Houses_image` (`House_id`, `Url`) 
     VALUES(
