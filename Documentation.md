@@ -106,13 +106,18 @@ To use these queries you need to specify **[user name]**(requirement), **[passwo
 ```
 
 ## `upLoad.sql` check user's username and password in table `User_info` and return the result of log in. 
-To use these queries you need to specify **[user name]**(requirement), **[Zipcode]**(requirement),**[Address]**(requirement),**[City]**(requirement),**[State]**(requirement),**[Price]**(requirement),**[Beds]**(requirement),**[Baths]**(requirement),**[Built]**(requirement)
+To use these queries you need to specify **[user name]**(requirement), **[Zipcode]**(requirement),**[Address]**(requirement),**[City]**(requirement),**[State]**(requirement),**[Price]**(requirement),**[Beds]**(requirement),**[Baths]**(requirement),**[Built]**(requirement),**[Image_url]**(requirement)
 ```MySQL
-     -- upLoad
+     -- upLoad house info
     INSERT INTO `Houses2` (`User_id`, `Zipcode`, `Address`, `City`, `State`,`Price`,`Beds`, `Baths`, `Built`) 
     VALUES(
 	(SELECT `User_id` FROM `User_info` WHERE `User_name` = [user name]),[Zipcode],
 	[Address],[City], [State], [Price], [Beds],[Baths],[Built],[Address])
+     -- upLoad image
+    INSERT INTO `Houses_image` (`House_id`, `Url`) 
+    VALUES(
+	(SELECT `House_id` FROM `Houses2` ORDER BY `House_id` DESC LIMIT 1),
+	[Image_url])
 
 ```
 ### Specifications: 
