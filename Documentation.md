@@ -133,5 +133,5 @@ To use these queries you need to specify **[user name]**(requirement), **[Zipcod
     * _function_ : check the user's username and password in the database table 'User_info' and return status of log in.
     * _input parameter_: [user name], [password].
 4. **upLoad**
-    * _function_ : upload a seller Houses info and image url in the database tables 'Houses', 'Houses_image' and return status of log in.
-    * _input parameter_: [user name], [password].
+    * _function_ : upload a seller Houses info and image url in the database tables 'Houses', 'Houses_image' and return status of upload.
+    * _input parameter_: [user name], [Zipcode],[Address],[City],[State],[Price],[Beds],[Baths],[Built],[living_space],[Lot_space],[description],[Image_url].
