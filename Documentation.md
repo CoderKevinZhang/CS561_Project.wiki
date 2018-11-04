@@ -139,7 +139,7 @@ To use these queries you need to specify **[user name]**(requirement), **[Zipcod
      -- upLoad image
     INSERT INTO `Houses_image` (`House_id`,`User_id`, `Url`) 
     VALUES(
-	(SELECT `House_id`,`User_id` FROM `Houses2` ORDER BY `House_id` DESC LIMIT 1),
+	(SELECT `House_id` FROM `Houses2` ORDER BY `House_id` DESC LIMIT 1),(SELECT `User_id` FROM `Houses2` ORDER BY `House_id` DESC LIMIT 1),
 	[Image_url])
 
 ```
