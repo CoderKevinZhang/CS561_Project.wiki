@@ -39,13 +39,6 @@ To call services in this file with AJAX, you need to specify **url to this file*
                           'userName':'user name', 'userPassword':'user password'}`
         * _server response_ : `{'status' : status_code, 'msg': true} when logIn success
                             or {'status' : status_code, 'msg': false} when logIn fail` 
-    * `uploadHouseInfo`
-        * _function_ : insert the house info to the database.
-        * _post data_ : `{'userService' : 'uploadHouseInfo', (*)'userName', (*)'address', (*)'city',(*)'state',(*)'bath', 
-             (*)'bed' ,(*)'price', (*)'imageUrl', (*)'livingSpace', (*)'zipCode' ,'buildTime', 'lotSpace' ,'description'}`
-        * _server response_ : `{'status' : status_code, 'msg': SUCESS} ` 
-                            OR `{'status' : status_code, 'msg': Unknown error in database} ` 
-        (*) means the tag is required.
 2.  **Server Response**
      * Service Success
         * `{'status' : 200, 'msg': database response}` 
@@ -76,6 +69,13 @@ To call services in this file with AJAX, you need to specify **url to this file*
             });
 ```
 ### Specifications:
+* `uploadHouseInfo`
+        * _function_ : insert the houseInfo to the database.
+        * _post data_ : `{'userService' : 'uploadHouseInfo', (*)'userName', (*)'address', (*)'city',(*)'state',(*)'bath', 
+             (*)'bed' ,(*)'price', (*)'imageUrl', (*)'livingSpace', (*)'zipCode' ,'buildTime', 'lotSpace' ,'description'}`
+        * _server response_ : `{'status' : status_code, 'msg': SUCESS} ` 
+                            OR `{'status' : status_code, 'msg': Unknown error in database} ` 
+        (*) means the tag is required.
 
 # Guideline for using Front End Javascript
 ## `signUp.js` contains all event controls related to sign up page. 
