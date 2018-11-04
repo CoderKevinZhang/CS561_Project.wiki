@@ -1,6 +1,6 @@
 # Guideline for using backend APIs
 
-## `userActionHandler.php` contains all services related to users' actions. 
+## `userActionHandler.php` user related actions. 
 To call services in this file with AJAX, you need to specify **url to this file** and **userService's name**. Here is a sample AJAX call: 
 
 ```javascript
@@ -57,7 +57,7 @@ To call services in this file with AJAX, you need to specify **url to this file*
        * `{'status' : 601, 'msg': 'Unknown error in database'}`
      
 
-## `houseActionHandler.php` contains all services related to houses' actions.
+## `houseActionHandler.php`: house related actions.
 
 # Guideline for using Front End Javascript
 ## `signUp.js` contains all event controls related to sign up page. 
