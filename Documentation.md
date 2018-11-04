@@ -58,6 +58,24 @@ To call services in this file with AJAX, you need to specify **url to this file*
      
 
 ## `houseActionHandler.php`: house related actions.
+To call services in this file with AJAX, you need to specify **url to this file** and **userService's name**. Here is a sample AJAX call: 
+
+```javascript
+        /*Sample to call uploadHouseInfo in houseActionHandler.php*/
+        $.ajax({
+                type: "POST",
+                url: "../php/houseActionHandler.php" ,
+                data: {'houseService': 'uploadHouseInfo' , 'servicePara': 'username'},
+                success: function (serverResponse) {
+                    /* serverResponse contains info sent from server 
+                         Handle server response with proper functions*/
+                },
+                error : function(ajaxError) {
+                   /*If the communication failed, explore ajaxError*/  
+                }
+            });
+```
+### Specifications:
 
 # Guideline for using Front End Javascript
 ## `signUp.js` contains all event controls related to sign up page. 
