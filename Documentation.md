@@ -58,7 +58,7 @@ To call services in this file with AJAX, you need to specify **url to this file*
         $.ajax({
                 type: "POST",
                 url: "../php/houseInfoHandler.php" ,
-                data: {'houseService': 'uploadHouseInfo' , 'servicePara': 'username'},
+                data: {'houseService': 'uploadHouseInfo' , 'servicePara': },
                 success: function (serverResponse) {
                     /* serverResponse contains info sent from server 
                          Handle server response with proper functions*/
