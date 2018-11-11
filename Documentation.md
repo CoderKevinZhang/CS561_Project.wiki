@@ -128,7 +128,7 @@ To use these queries you need to specify **[user name]**(requirement), **[passwo
     WHERE `User_name` = [user name] AND AES_DECRYPT (`Password`,UNHEX(SHA2('My secret passphrase',512))) = [password] ;
 ```
 
-## `upLoad.sql` check user's username and password in table `User_info` and return the result of log in. 
+## `upLoad.sql` upload a seller Houses info and image url in the database tables 'Houses', 'Houses_image' and return status of upload. 
 To use these queries you need to specify **[user name]**(requirement), **[Zipcode]**(requirement),**[Address]**(requirement),**[City]**(requirement),**[State]**(requirement),**[Price]**(requirement),**[Beds]**(requirement),**[Baths]**(requirement),**[Built]**(requirement),**[living_space]**(requirement),**[Lot_space]**(requirement),**[description]**(requirement),**[Image_url]**(requirement)
 ```MySQL
      -- upLoad house info
