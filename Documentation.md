@@ -101,7 +101,7 @@ To call services in this file with AJAX, you need to specify **url to this file*
     * `generateItem(obj)`
        * function: Create new HTML nodes for Item (show house infomation)
        * param obj: an JSON that contains house information
-```
+``
          //sample of obj 
          obj= { "address":"address string",
                 "price":"price" ,
@@ -112,7 +112,7 @@ To call services in this file with AJAX, you need to specify **url to this file*
                 "imgUrl":"house img url",
                 "description":"Descrition about hour house"
               }
-```
+``
        * return: a DOM object (essential to list a single house info) 
        * note: You could try out the `generateItem(obj)` in `addItemDemo.html` which is located in `CS561_Project/source/html`
 # Guideline for using database sql query 
