@@ -94,6 +94,24 @@ To call services in this file with AJAX, you need to specify **url to this file*
       * get Status from server about whether userName isDuplicate or not
     * Post all the information in 1. to Server
       * get status back from server about if the Post succeeded or not 
+
+## `addItem.js` contains the function for adding a DOM object of showing a single house info
+### Specifications: 
+1. **calling service**
+    * `generateitem(obj)`
+       * function: Create new HTML nodes for Item (show house infomation)
+       * param obj: an JSON that contains house infomation
+          ``obj= { "address":"address string",
+            "price":"price" ,
+            "bed": "bedNUmber",
+            "bath": "bathNumebr",
+            "lotSpace":"spaceNUmber",
+            "buildTime":"buildYearNUmber",
+            "imgUrl":"house img url",
+            "description":"Descrition about hour house"
+            }``
+       * return: a DOM object (essential to list a single house info) 
+
 # Guideline for using database sql query 
 ## `isDuplicated.sql` checks a username is already existed in the table `User_info`and return the result message. 
 To use these queries you need to specify **[user name]**(requirement)
