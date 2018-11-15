@@ -112,7 +112,7 @@ To call services in this file with AJAX, you need to specify **url to this file*
             "description":"Descrition about hour house"
             }``
        * return: a DOM object (essential to list a single house info) 
-       * note: You could try out the `generateItem.js` in `addItemDemo.html` which is located in `CS561_Project/source/html`
+       * note: You could try out the `generateItem(obj)` in `addItemDemo.html` which is located in `CS561_Project/source/html`
 # Guideline for using database sql query 
 ## `isDuplicated.sql` checks a username is already existed in the table `User_info`and return the result message. 
 To use these queries you need to specify **[user name]**(requirement)
