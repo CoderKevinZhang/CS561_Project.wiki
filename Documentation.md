@@ -102,15 +102,15 @@ To call services in this file with AJAX, you need to specify **url to this file*
        * function: Create new HTML nodes for Item (show house infomation)
        * param obj: an JSON that contains house information
 ```
-     obj= { "address":"address string",
-            "price":"price" ,
-            "bed": "bedNUmber",
-            "bath": "bathNumebr",
-            "lotSpace":"spaceNUmber",
-            "buildTime":"buildYearNUmber",
-            "imgUrl":"house img url",
-            "description":"Descrition about hour house"
-            }
+         obj= { "address":"address string",
+                "price":"price" ,
+                "bed": "bedNUmber",
+                "bath": "bathNumebr",
+                "lotSpace":"spaceNUmber",
+                "buildTime":"buildYearNUmber",
+                "imgUrl":"house img url",
+                "description":"Descrition about hour house"
+              }
 ```
        * return: a DOM object (essential to list a single house info) 
        * note: You could try out the `generateItem(obj)` in `addItemDemo.html` which is located in `CS561_Project/source/html`
