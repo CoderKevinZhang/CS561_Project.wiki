@@ -102,7 +102,6 @@ To call services in this file with AJAX, you need to specify **url to this file*
        * function: Create new HTML nodes for Item (show house infomation)
        * param obj: an JSON that contains house information
 ``
-         //sample of obj 
          obj= { "address":"address string",
                 "price":"price" ,
                 "bed": "bedNUmber",
