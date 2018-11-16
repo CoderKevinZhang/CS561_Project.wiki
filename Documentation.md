@@ -78,9 +78,12 @@ To call services in this file with AJAX, you need to specify **URL to this file*
 
       * `getHouseInfo`
          * _function_ : return a list of houses with specific filters from the database.
-         * _method_   : GET  [PHP Get Mannual](http://php.net/manual/ru/reserved.variables.get.php)
+         * _method_   : POST
          * _pass data_: `{'houseService': 'getHouseInfo', (*)'filtered': BOOLEAN, (*) filterVariables: {"city": STRING, "state": STRING, "zipCode": STRING, "livingSpace": {"min":INT, "max": INT}, price: {"min": INT, "max": INT}, "bed": INT, "bath": INT}, (*)"pageNum": INT, (*)"itemPerPage": INT}`
          * _server response_ : `{'status': status_code, 'msg': SUCCESS/Error, 'foundHouse': a JSON list of houseInfo}`
+         * _Note_ : 
+            *Before add filters to SQL Querry, CHECK the variable **_filtered_**. If it is **false**, ignore variable **_filterVariables_** and do not add filters to SQL Querry. If it is **true**, read the _filterVariable_ (JSON format) and apply filters to SQL Querry.
+            * Use **_PageNum_** and **_itemPerPage_** to decided the selected range. if **_PageNum_** and **_itemPerPage_** are both 5, select dbItems[21, 22, 23, 24, 25].    
 
 # Guideline for using Front End Javascript
 ## `signUp.js` contains all event controls related to sign up page. 
