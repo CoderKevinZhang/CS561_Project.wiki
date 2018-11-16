@@ -51,7 +51,7 @@ To call services in this file with AJAX, you need to specify **url to this file*
      
 
 ## `houseActionHandler.php`: house related actions.
-To call services in this file with AJAX, you need to specify **url to this file** and **userService's name**. Here is a sample AJAX call: 
+To call services in this file with AJAX, you need to specify **URL to this file** and **userService's name**. Here is a sample AJAX call: 
 
 ```javascript
         /*Sample to call uploadHouseInfo in houseActionHandler.php*/
@@ -72,8 +72,15 @@ To call services in this file with AJAX, you need to specify **url to this file*
 1. **Calling Service**
       * `uploadHouseInfo`
          * _function_ : insert the houseInfo to the database.
-         * _post data_ : `{'userService' : 'uploadHouseInfo', (*)'userName', (*)'address', (*)'city',(*)'state',(*)'bath',(*)'bed' ,(*)'price', (*)'imageUrl', (*)'livingSpace', (*)'zipCode' ,'buildTime', 'lotSpace' ,'description'}`
+         * _method_   : POST
+         * _pass data_ : `{'userService' : 'uploadHouseInfo', (*)'userName', (*)'address', (*)'city',(*)'state',(*)'bath',(*)'bed' ,(*)'price', (*)'imageUrl', (*)'livingSpace', (*)'zipCode' ,'buildTime', 'lotSpace' ,'description'}`
          * _server response_ : `{'status' : status_code, 'msg': SUCESS} ` OR `{'status' : status_code, 'msg': Unknown error in database} ` (*) means the tag is required.
+
+      * `getHouseInfo`
+         * _function_ : return a list of houses with specific filters from the database.
+         * _method_   : GET  [PHP Get Mannual](http://php.net/manual/ru/reserved.variables.get.php)
+         * _pass data_: `{'houseService': 'getHouseInfo', (*)'filtered': BOOLEAN, (*) filterVariables: {"city": STRING, "state": STRING, "zipCode": STRING, "livingSpace": {"min":INT, "max": INT}, price: {"min": INT, "max": INT}, "bed": INT, "bath": INT}, (*)"pageNum": INT, (*)"itemPerPage": INT}`
+         * _server response_ : `{'status': status_code, 'msg': SUCCESS/Error, 'foundHouse': a JSON list of houseInfo}`
 
 # Guideline for using Front End Javascript
 ## `signUp.js` contains all event controls related to sign up page. 
@@ -86,21 +93,21 @@ To call services in this file with AJAX, you need to specify **url to this file*
     * phone (optional): xxx-xxx-xxxx
 2. **Check Validate of input**
     * Check if all field in the form is filled. 
-      * If not, should prompt a notice to user 
-    * Check if the passWord marched with repassWord 
+      * If not, should prompt a notification to the user 
+    * Check if the password marched with password 
     * Check if the userName is duplicated 
 3. **Ajax POST() and GET()**
     * Get the userName information from Server.
-      * get Status from server about whether userName isDuplicate or not
+      * get Status from the server about whether userName isDuplicate or not
     * Post all the information in 1. to Server
-      * get status back from server about if the Post succeeded or not 
+      * get status back from the server about if the Post succeeded or not 
 
 ## `addItem.js` contains the function for adding a DOM object of showing a single house info
 ### Specifications: 
 1. **calling service**
     * `generateItem(obj)`
-       * function: Create new HTML nodes for Item (show house infomation)
-       * param obj: an JSON that contains house information
+       * function: Create new HTML nodes for Item (show house information)
+       * param obj: a JSON that contains house information
 ``
          obj= { "address":"address string",
                 "price":"price" ,
