@@ -177,6 +177,50 @@ To use these queries you need to specify **[user name]**(requirement), **[Zipcod
 	[Image_url])
 
 ```
+## `getHousesinfo.sql` get house info with several features(right now just general show without features). 
+To use these queries you need to specify **[user name]**(requirement), **[Zipcode]**(requirement),**[Address]**(requirement),**[City]**(requirement),**[State]**(requirement),**[Price]**(requirement),**[Beds]**(requirement),**[Baths]**(requirement),**[Built]**(requirement),**[living_space]**(requirement),**[Lot_space]**(requirement),**[description]**(requirement),**[Image_url]**(requirement)
+```MySQL
+     -- Get the count of house belong to the features
+     SELECT COUNT(*) FROM `Houses2` H  WHERE 1;
+
+     --page show for house info  
+     SELECT H.`House_id`, H.`Address`,H.`City`,H.`State`,H.`Zipcode`,H.`Price`,H.`Beds`,H.`Baths`,H.`Built`,H.`Space`,H.`description` FROM `Houses2` H  WHERE 1 limit 10, 20
+    -- get house images
+    SELECT `Url` FROM `Houses_images` WHERE `House_id` = [House id]
+
+```
+
+## `addFavoritehouse.sql` add a house to user's favorite list. 
+To use these queries you need to specify **[user name]**(requirement), **[house id]**(requirement)
+```MySQL
+     INSERT INTO  `User_favorites` (`User_id` ,  `House_id` ,  `Create_Time` ) VALUES ((SELECT  `User_id` FROM `User_info` WHERE  `User_name` =  [user name]), [house id], (SELECT FROM_UNIXTIME( UNIX_TIMESTAMP( NOW( ) ) ,  '%Y-%m-%d %H:%i:%S' )))
+
+```
+## `getHousesinfo.sql` get house info with several features(right now just general show without features). 
+To use these queries you need to specify **[user name]**(requirement), **[Zipcode]**(requirement),**[Address]**(requirement),**[City]**(requirement),**[State]**(requirement),**[Price]**(requirement),**[Beds]**(requirement),**[Baths]**(requirement),**[Built]**(requirement),**[living_space]**(requirement),**[Lot_space]**(requirement),**[description]**(requirement),**[Image_url]**(requirement)
+```MySQL
+     -- Get the count of house belong to the features
+     SELECT COUNT(*) FROM `Houses2` H  WHERE 1;
+
+     --page show for house info  
+     SELECT H.`House_id`, H.`Address`,H.`City`,H.`State`,H.`Zipcode`,H.`Price`,H.`Beds`,H.`Baths`,H.`Built`,H.`Space`,H.`description` FROM `Houses2` H  WHERE 1 limit 10, 20
+    -- get house images
+    SELECT `Url` FROM `Houses_images` WHERE `House_id` = "2105"
+
+```
+## `getHousesinfo.sql` get house info with several features(right now just general show without features). 
+To use these queries you need to specify **[user name]**(requirement), **[Zipcode]**(requirement),**[Address]**(requirement),**[City]**(requirement),**[State]**(requirement),**[Price]**(requirement),**[Beds]**(requirement),**[Baths]**(requirement),**[Built]**(requirement),**[living_space]**(requirement),**[Lot_space]**(requirement),**[description]**(requirement),**[Image_url]**(requirement)
+```MySQL
+     -- Get the count of house belong to the features
+     SELECT COUNT(*) FROM `Houses2` H  WHERE 1;
+
+     --page show for house info  
+     SELECT H.`House_id`, H.`Address`,H.`City`,H.`State`,H.`Zipcode`,H.`Price`,H.`Beds`,H.`Baths`,H.`Built`,H.`Space`,H.`description` FROM `Houses2` H  WHERE 1 limit 10, 20
+    -- get house images
+    SELECT `Url` FROM `Houses_images` WHERE `House_id` = "2105"
+
+```
+
 ### Specifications: 
 1. **isDuplicate**
     * _function_ : find out if the given userName existed in the database.
@@ -192,3 +236,6 @@ To use these queries you need to specify **[user name]**(requirement), **[Zipcod
 4. **upLoad**
     * _function_ : upload a seller Houses info and image url in the database tables 'Houses', 'Houses_image' and return status of upload.
     * _input parameter_: [user name], [Zipcode],[Address],[City],[State],[Price],[Beds],[Baths],[Built],[living_space],[Lot_space],[description],[Image_url].
+5. **getHousesinfo**
+    * _function_ : get house info with several features.
+    * _input parameter_: 
