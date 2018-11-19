@@ -177,8 +177,30 @@ To use these queries you need to specify **[user name]**(requirement), **[Zipcod
 	[Image_url])
 
 ```
+## `deleteUploaded.sql` delete a seller Houses info and image url in the database tables 'Houses', 'Houses_image' and return status of delete. 
+To use these queries you need to specify **[house id]**(requirement), 
+```MySQL
+     -- delete from houses table
+     DELETE FROM `Houses2` WHERE `House_id` = '2001'
+     -- delete from images table
+     DELETE FROM `Houses_image` WHERE `House_id` = '2001'
+     -- delete from favorites table
+     DELETE FROM `User_favorites` WHERE `House_id` = '2001'
+
+```
+## `getUploadhouses.sql` get house info of user's uploaded. 
+To use these queries you need to specify **[user name]**(requirement), **[x],[y]**(requirement), **[house id]**(for get house images)
+```MySQL
+     -- Get the count of house belong to the user
+     SELECT COUNT(*) FROM `Houses2` H , `User_info` U WHERE H.`User_id` = U.`User_id` AND U.`User_name` = [user name];
+     --page show for house info  
+     SELECT H.`House_id`, H.`Address`,H.`City`,H.`State`,H.`Zipcode`,H.`Price`,H.`Beds`,H.`Baths`,H.`Built`,H.`Space`, H.`description` FROM `Houses2` H , `User_info` U WHERE H.`User_id` = U.`User_id` AND U.`User_name` = [user name] limit [x],[y]
+     -- get house images
+    SELECT `Url` FROM `Houses_images` WHERE `House_id` = [house id]
+
+```
 ## `getHousesinfo.sql` get house info with several features(right now just general show without features). 
-To use these queries you need to specify **[user name]**(requirement), **[Zipcode]**(requirement),**[Address]**(requirement),**[City]**(requirement),**[State]**(requirement),**[Price]**(requirement),**[Beds]**(requirement),**[Baths]**(requirement),**[Built]**(requirement),**[living_space]**(requirement),**[Lot_space]**(requirement),**[description]**(requirement),**[Image_url]**(requirement)
+To use these queries you need to specify **[user name]**(requirement), **[Zipcode]**(requirement),**[Address]**(requirement),**[City]**(requirement),**[State]**(requirement),**[Price]**(requirement),**[Beds]**(requirement),**[Baths]**(requirement),**[Built]**(requirement),**[living_space]**(requirement),**[Lot_space]**(requirement),**[description]**(requirement),**[Image_url]**(requirement),**[house id]**(for getting house images)
 ```MySQL
      -- Get the count of house belong to the features
      SELECT COUNT(*) FROM `Houses2` H  WHERE 1;
@@ -196,28 +218,28 @@ To use these queries you need to specify **[user name]**(requirement), **[house 
      INSERT INTO  `User_favorites` (`User_id` ,  `House_id` ,  `Create_Time` ) VALUES ((SELECT  `User_id` FROM `User_info` WHERE  `User_name` =  [user name]), [house id], (SELECT FROM_UNIXTIME( UNIX_TIMESTAMP( NOW( ) ) ,  '%Y-%m-%d %H:%i:%S' )))
 
 ```
-## `getHousesinfo.sql` get house info with several features(right now just general show without features). 
-To use these queries you need to specify **[user name]**(requirement), **[Zipcode]**(requirement),**[Address]**(requirement),**[City]**(requirement),**[State]**(requirement),**[Price]**(requirement),**[Beds]**(requirement),**[Baths]**(requirement),**[Built]**(requirement),**[living_space]**(requirement),**[Lot_space]**(requirement),**[description]**(requirement),**[Image_url]**(requirement)
+## `deleteSavedhouse.sql` delete a house from user's favorite list. 
+To use these queries you need to specify **[user name]**(requirement), **[house id]**(for getting house images
 ```MySQL
-     -- Get the count of house belong to the features
-     SELECT COUNT(*) FROM `Houses2` H  WHERE 1;
-
-     --page show for house info  
-     SELECT H.`House_id`, H.`Address`,H.`City`,H.`State`,H.`Zipcode`,H.`Price`,H.`Beds`,H.`Baths`,H.`Built`,H.`Space`,H.`description` FROM `Houses2` H  WHERE 1 limit 10, 20
-    -- get house images
-    SELECT `Url` FROM `Houses_images` WHERE `House_id` = "2105"
+     -- delete from favorites table
+     DELETE FROM `User_favorites` WHERE `House_id` = [house id] AND `User_id` = [user name]
 
 ```
-## `getHousesinfo.sql` get house info with several features(right now just general show without features). 
-To use these queries you need to specify **[user name]**(requirement), **[Zipcode]**(requirement),**[Address]**(requirement),**[City]**(requirement),**[State]**(requirement),**[Price]**(requirement),**[Beds]**(requirement),**[Baths]**(requirement),**[Built]**(requirement),**[living_space]**(requirement),**[Lot_space]**(requirement),**[description]**(requirement),**[Image_url]**(requirement)
+## `getSavedhouses.sql` get house info from user's favorite list. 
+To use these queries you need to specify **[user name]**(requirement),**[house id]**(for getting house images) 
 ```MySQL
-     -- Get the count of house belong to the features
-     SELECT COUNT(*) FROM `Houses2` H  WHERE 1;
+     -- Get house info
+     SELECT H.`House_id`, H.`Address`,H.`City`,H.`State`,H.`Zipcode`,H.`Price`,H.`Beds`,H.`Baths`,H.`Built`,H.`Space`, H.`description` FROM `Houses2` H WHERE H.`House_id` IN( SELECT F.`House_id`  FROM `User_favorites` F , `User_info` U WHERE F.`User_id` = U.`User_id` AND U.`User_name` = [user name]) 
 
-     --page show for house info  
-     SELECT H.`House_id`, H.`Address`,H.`City`,H.`State`,H.`Zipcode`,H.`Price`,H.`Beds`,H.`Baths`,H.`Built`,H.`Space`,H.`description` FROM `Houses2` H  WHERE 1 limit 10, 20
-    -- get house images
-    SELECT `Url` FROM `Houses_images` WHERE `House_id` = "2105"
+     -- Get house image
+     SELECT `Url` FROM `Houses_images` WHERE `House_id` = [house id]
+
+```
+
+## `getUserinfo.sql` get user info from `User_info`. 
+To use these queries you need to specify **[user name]**(requirement)
+```MySQL
+     SELECT `User_name`,`User_role`,`Email`,`Phone` FROM `User_info` WHERE `User_name` = [user name]
 
 ```
 
@@ -236,6 +258,12 @@ To use these queries you need to specify **[user name]**(requirement), **[Zipcod
 4. **upLoad**
     * _function_ : upload a seller Houses info and image url in the database tables 'Houses', 'Houses_image' and return status of upload.
     * _input parameter_: [user name], [Zipcode],[Address],[City],[State],[Price],[Beds],[Baths],[Built],[living_space],[Lot_space],[description],[Image_url].
-5. **getHousesinfo**
+5. **deleteUploaded**
+    * _function_ : delete a seller Houses info and image url in the database tables 'Houses', 'Houses_image' and return status of delete.
+    * _input parameter_: [house id]
+6. **getHousesinfo**
     * _function_ : get house info with several features.
     * _input parameter_: 
+7. **addFavoritehouse**
+    * _function_ : add a house to user's favorite list.
+    * _input parameter_: [user name], [house id]
