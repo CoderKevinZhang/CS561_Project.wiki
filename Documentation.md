@@ -181,11 +181,11 @@ To use these queries you need to specify **[user name]**(requirement), **[Zipcod
 To use these queries you need to specify **[house id]**(requirement), 
 ```MySQL
      -- delete from houses table
-     DELETE FROM `Houses2` WHERE `House_id` = '2001'
+     DELETE FROM `Houses2` WHERE `House_id` = [house id]
      -- delete from images table
-     DELETE FROM `Houses_image` WHERE `House_id` = '2001'
+     DELETE FROM `Houses_image` WHERE `House_id` = [house id]
      -- delete from favorites table
-     DELETE FROM `User_favorites` WHERE `House_id` = '2001'
+     DELETE FROM `User_favorites` WHERE `House_id` = [house id]
 
 ```
 ## `getUploadhouses.sql` get house info of user's uploaded. 
@@ -206,7 +206,7 @@ To use these queries you need to specify **[user name]**(requirement), **[Zipcod
      SELECT COUNT(*) FROM `Houses2` H  WHERE 1;
 
      --page show for house info  
-     SELECT H.`House_id`, H.`Address`,H.`City`,H.`State`,H.`Zipcode`,H.`Price`,H.`Beds`,H.`Baths`,H.`Built`,H.`Space`,H.`description` FROM `Houses2` H  WHERE 1 limit 10, 20
+     SELECT H.`House_id`, H.`Address`,H.`City`,H.`State`,H.`Zipcode`,H.`Price`,H.`Beds`,H.`Baths`,H.`Built`,H.`Space`,H.`description` FROM `Houses2` H  WHERE 1 limit [x],[y]
     -- get house images
     SELECT `Url` FROM `Houses_images` WHERE `House_id` = [House id]
 
