@@ -200,26 +200,24 @@ To use these queries you need to specify **[user name]**(requirement), **[x],[y]
 
 ```
 ## `getHousesinfo.sql` get house info with several features. 
-To use these queries you need to specify  **[Zipcode]**(requirement),**[Address]**(requirement),**[City]**(requirement),**[State]**(requirement),**[Price_max]**(requirement),**[Price_min]**(requirement),**[Beds]**(requirement),**[Baths]**(requirement),**[Built]**(requirement),**[living_space_max]**(requirement),**[living_space_min]**(requirement),**[house id]**(for getting house images) **[x],[y]**(requirement)
+To use these queries you need to specify  **[Zipcode]**(requirement),**[City]**(requirement),**[State]**(requirement),**[Price_max]**(requirement),**[Price_min]**(requirement),**[Beds]**(requirement),**[Baths]**(requirement),**[Built]**(requirement),**[living_space_max]**(requirement),**[living_space_min]**(requirement),**[house id]**(for getting house images) **[x],[y]**(requirement)
 ```MySQL
      -- without filter Variables
      -- Get the count of house belong to the features
      SELECT COUNT(*) FROM `Houses2` H  WHERE 1;
 
      --page show for house info  
-     SELECT H.`House_id`, H.`Address`,H.`City`,H.`State`,H.`Zipcode`,H.`Price`,H.`Beds`,H.`Baths`,H.`Built`,H.`Space`,H.`description` FROM `Houses2` H  WHERE 1 limit [x],[y]
-    -- get house images
-    SELECT `Url` FROM `Houses_images` WHERE `House_id` = [House id]
-
+     SELECT H.`House_id`, H.`Address`,H.`City`,H.`State`,H.`Zipcode`,H.`Price`,H.`Beds`,H.`Baths`,H.`Built`,H.`Space`, H.`description`, Hi.`Url` FROM `Houses2` H  INNER JOIN  `Houses_images` Hi
+     ON Hi.`House_id`= H.`House_id` GROUP BY H.`House_id` HAVING 1 limit [x],[y]
+   
     -- with filter Variables 
     -- Get the count of house belong to the features
     SELECT COUNT(*) FROM `Houses2` H  WHERE H.`Address`=[Address] AND H.`City`=[City] AND H.`State`=[State] AND H.`Zipcode`=[Zipcode] AND H.`Price`>=[Price_min] AND H.`Price`<=[Price_max] AND H.`Beds`=[Beds] AND H.`Baths` = [Baths] AND H.`Built`>=[Built] AND H.`Space`>=[living_space_min] AND H.`Space`<=[living_space_max];
 
     --page show for house info  
-    SELECT H.`House_id`, H.`Address`,H.`City`,H.`State`,H.`Zipcode`,H.`Price`,H.`Beds`,H.`Baths`,H.`Built`,H.`Space`, H.`description` FROM `Houses2` H  WHERE H.`Address`=[Address] AND H.`City`=[City] AND H.`State`=[State] AND H.`Zipcode`=[Zipcode] AND H.`Price`>=[Price_min] AND H.`Price`<=[Price_max] AND H.`Beds`=[Beds] AND H.`Baths` = [Baths] AND H.`Built`>=[Built] AND H.`Space`>=[living_space_min] AND H.`Space`<=[living_space_max] limit [X], [Y]
-    -- get house images
-    SELECT `Url` FROM `Houses_images` WHERE `House_id` = [house id]
-
+    SELECT H.`House_id`, H.`Address`,H.`City`,H.`State`,H.`Zipcode`,H.`Price`,H.`Beds`,H.`Baths`,H.`Built`,H.`Space`, H.`description`, Hi.`Url` FROM `Houses2` H  INNER JOIN  `Houses_images` Hi
+     ON Hi.`House_id`= H.`House_id` GROUP BY H.`House_id` HAVING H.`City`=[City] AND H.`State`=[State] AND H.`Zipcode`=[Zipcode] AND H.`Price`>=[Price_min] AND H.`Price`<=[Price_max] AND H.`Beds`=[Beds] AND H.`Baths` = [Baths] AND H.`Built`>=[Built] AND H.`Space`>=[living_space_min] AND H.`Space`<=[living_space_max] limit [X], [Y]
+    
 
 ```
 
