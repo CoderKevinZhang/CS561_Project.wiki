@@ -280,3 +280,5 @@ To use these queries you need to specify **[user name]**(requirement)
 7. **addFavoritehouse**
     * _function_ : add a house to user's favorite list.
     * _input parameter_: [user name], [house id]
+seller:1
+Buyer:2
