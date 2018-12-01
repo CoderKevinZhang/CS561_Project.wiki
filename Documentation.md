@@ -235,7 +235,7 @@ To use these queries you need to specify **[user name]**(requirement)
 To use these queries you need to specify **[user name]**(requirement), **[house id]**(for getting house images
 ```MySQL
      -- delete from favorites table
-     DELETE FROM `User_favorites` WHERE `House_id` = [house id] AND `User_id` = [user name]
+     DELETE FROM `User_favorites` WHERE `House_id` = [house id] AND `User_id` = (SELECT `User_id` FROM `User_info` WHERE `User_name` = [user name])
 
 ```
 ## `getSavedhouses.sql` get house info from user's favorite list. 
