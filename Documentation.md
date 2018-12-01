@@ -193,7 +193,7 @@ To use these queries you need to specify **[house id]**(requirement),
 
 ```
 ## `getUploadhouses.sql` get house info of user's uploaded. 
-To use these queries you need to specify **[user name]**(requirement), **[x],[y]**(requirement), **[house id]**(for get house images)
+To use these queries you need to specify **[user name]**(requirement), **[x],[y]**(requirement)
 ```MySQL
      -- Get the count of house belong to the user
      SELECT COUNT(*) FROM `Houses2` H , `User_info` U WHERE H.`User_id` = U.`User_id` AND U.`User_name` = [user name];
@@ -226,7 +226,7 @@ To use these queries you need to specify  **[Zipcode]**(requirement),**[City]**(
 ```
 
 ## `addFavoritehouse.sql` add a house to user's favorite list. 
-To use these queries you need to specify **[user name]**(requirement), **[house id]**(requirement)
+To use these queries you need to specify **[user name]**(requirement)
 ```MySQL
      INSERT INTO  `User_favorites` (`User_id` ,  `House_id` ,  `Create_Time` ) VALUES ((SELECT  `User_id` FROM `User_info` WHERE  `User_name` =  [user name]), [house id], (SELECT FROM_UNIXTIME( UNIX_TIMESTAMP( NOW( ) ) ,  '%Y-%m-%d %H:%i:%S' )))
 
