@@ -198,10 +198,10 @@ To use these queries you need to specify **[user name]**(requirement), **[x],[y]
      -- Get the count of house belong to the user
      SELECT COUNT(*) FROM `Houses2` H , `User_info` U WHERE H.`User_id` = U.`User_id` AND U.`User_name` = [user name];
      --page show for house info  
-     SELECT H.`House_id`, H.`Address`,H.`City`,H.`State`,H.`Zipcode`,H.`Price`,H.`Beds`,H.`Baths`,H.`Built`,H.`Space`, H.`description` FROM `Houses2` H , `User_info` U WHERE H.`User_id` = U.`User_id` AND U.`User_name` = [user name] limit [x],[y]
-     -- get house images
-    SELECT `Url` FROM `Houses_images` WHERE `House_id` = [house id]
-
+  
+     SELECT H.`House_id`, H.`Address`,H.`City`,H.`State`,H.`Zipcode`,H.`Price`,H.`Beds`,H.`Baths`,H.`Built`,H.`Space`, H.`description`, Hi.`Url` FROM `Houses2` H  INNER JOIN  `Houses_images` Hi
+     ON Hi.`House_id`= H.`House_id` WHERE H.`User_id` = (SELECT U.`User_id` FROM `User_info` U WHERE U.`User_name` = [user name])limit [x],[y]
+     
 ```
 ## `getHousesinfo.sql` get house info with several features. 
 To use these queries you need to specify  **[Zipcode]**(requirement),**[City]**(requirement),**[State]**(requirement),**[Price_max]**(requirement),**[Price_min]**(requirement),**[Beds]**(requirement),**[Baths]**(requirement),**[Built]**(requirement),**[living_space_max]**(requirement),**[living_space_min]**(requirement),**[house id]**(for getting house images) **[x],[y]**(requirement)
@@ -242,10 +242,9 @@ To use these queries you need to specify **[user name]**(requirement), **[house 
 To use these queries you need to specify **[user name]**(requirement),**[house id]**(for getting house images) 
 ```MySQL
      -- Get house info
-     SELECT H.`House_id`, H.`Address`,H.`City`,H.`State`,H.`Zipcode`,H.`Price`,H.`Beds`,H.`Baths`,H.`Built`,H.`Space`, H.`description` FROM `Houses2` H WHERE H.`House_id` IN( SELECT F.`House_id`  FROM `User_favorites` F , `User_info` U WHERE F.`User_id` = U.`User_id` AND U.`User_name` = [user name]) 
+    SELECT H.`House_id`, H.`Address`,H.`City`,H.`State`,H.`Zipcode`,H.`Price`,H.`Beds`,H.`Baths`,H.`Built`,H.`Space`, H.`description`, Hi.`Url` FROM `Houses2` H  INNER JOIN  `Houses_images` Hi
+     ON Hi.`House_id`= H.`House_id` WHERE H.`House_id` IN( SELECT F.`House_id`  FROM `User_favorites` F , `User_info` U WHERE F.`User_id` = U.`User_id` AND U.`User_name` = [user name]) limit [x],[y]
 
-     -- Get house image
-     SELECT `Url` FROM `Houses_images` WHERE `House_id` = [house id]
 
 ```
 
